@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.1.6",
+  "id": "e8a16580-2f4c-4f54-9b64-64cb4a2a8d20",
+  "developer": {
+    "name": "APEX",
+    "websiteUrl": "https://apexcomplianceprogram.com",
+    "privacyUrl": "https://apexcomplianceprogram.com/help?legal=privacy-policy",
+    "termsOfUseUrl": "https://apexcomplianceprogram.com/help?legal=terms-of-use"
+  },
+  "name": {
+    "short": "APEX",
+    "full": "APEX Compliance for Copilot"
+  },
+  "description": {
+    "short": "Review potential compliance concerns",
+    "full": "Run APEX scans and review findings about potential compliance concerns in websites, documents, and marketing content. Human review is required."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#24436F",
+  "agentConnectors": [
+    {
+      "id": "apex-mcp",
+      "displayName": "APEX",
+      "description": "Access APEX scan projects, tools, and findings.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://apex-mcp-production.apex-devops.workers.dev/mcp",
+          "authorization": {
+            "type": "None"
+          }
+        }
+      }
+    }
+  ]
+}

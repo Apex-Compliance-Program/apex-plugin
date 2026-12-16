@@ -1,0 +1,13 @@
+{
+  "name": "apex-marketplace",
+  "owner": {
+    "name": "APEX"
+  },
+  "plugins": [
+    {
+      "name": "apex-plugin",
+      "source": "./plugins/apex-plugin",
+      "description": "Run APEX compliance scans and review findings from Claude."
+    }
+  ]
+}

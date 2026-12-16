@@ -1,0 +1,22 @@
+{
+  "name": "apex-plugin",
+  "version": "1.1.6",
+  "description": "Run APEX compliance scans and review findings from Claude.",
+  "author": {
+    "name": "APEX"
+  },
+  "icon": "./.claude-plugin/icon.png",
+  "homepage": "https://apexcomplianceprogram.com",
+  "documentationUrl": "https://apexcomplianceprogram.com/help",
+  "supportUrl": "https://apexcomplianceprogram.com/help",
+  "privacyPolicyUrl": "https://apexcomplianceprogram.com/help?legal=privacy-policy",
+  "termsOfServiceUrl": "https://apexcomplianceprogram.com/help?legal=terms-of-use",
+  "license": "MIT",
+  "keywords": ["compliance", "marketing-review", "website-scan", "document-review"],
+  "mcpServers": {
+    "apex": {
+      "type": "http",
+      "url": "https://apex-mcp-production.apex-devops.workers.dev/mcp"
+    }
+  }
+}

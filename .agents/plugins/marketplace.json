@@ -1,0 +1,21 @@
+{
+    "name": "apex-marketplace",
+    "interface": {
+      "displayName": "Apex Plugins"
+    },
+    "plugins": [
+      {
+        "name": "apex-plugin",
+        "pluginId": "Plugin_e15d58cd0f908191b028710218460e73",
+        "source": {
+          "source": "local",
+          "path": "./plugins/apex-plugin"
+        },
+        "policy": {
+          "installation": "AVAILABLE",
+          "authentication": "ON_INSTALL"
+        },
+        "category": "Other"
+      }
+    ]
+  }

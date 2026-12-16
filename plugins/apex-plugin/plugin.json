@@ -1,0 +1,90 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "apex-plugin",
+  "version": "1.1.6",
+  "description": "Connects ChatGPT and Codex to the APEX MCP server.",
+  "author": {
+    "name": "APEX"
+  },
+  "homepage": "https://apexcomplianceprogram.com",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "APEX",
+        "shortDescription": "AI-powered compliance scans",
+        "longDescription": "Apex Compliance helps businesses review websites, documents, and marketing content for potential regulatory compliance concerns. Users can run compliance scans, examine findings, and identify content requiring further review.",
+        "developerName": "APEX",
+        "category": "Business & Operations",
+        "capabilities": [],
+        "websiteURL": "https://app.apexcomplianceprogram.com",
+        "supportURL": "https://apexcomplianceprogram.com/help",
+        "privacyPolicyURL": "https://apexcomplianceprogram.com/help?legal=privacy-policy",
+        "termsOfServiceURL": "https://apexcomplianceprogram.com/help?legal=terms-of-use",
+        "logo": "./assets/apex-logo.png",
+        "composerIcon": "./assets/apex-composer-icon.png",
+        "defaultPrompt": [
+          "What types of content can I scan with APEX?",
+          "Show my recent APEX scan projects.",
+          "List my APEX keyword lists."
+        ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Identify the authenticated APEX user",
+              "prompt": "Which APEX account am I connected as?",
+              "tools_triggered": "apex_whoami",
+              "expected_behavior": "Returns the authenticated user's available APEX account context without exposing credentials."
+            },
+            {
+              "description": "Explain available scan types",
+              "prompt": "What types of content can I scan with APEX?",
+              "tools_triggered": "get_scan_types_guidance",
+              "expected_behavior": "Returns supported scan types and their relevant requirements."
+            },
+            {
+              "description": "List accessible scan projects",
+              "prompt": "Show my recent APEX scan projects.",
+              "tools_triggered": "list_scan_projects",
+              "expected_behavior": "Returns only scan projects accessible to the authenticated user."
+            },
+            {
+              "description": "Retrieve keyword lists",
+              "prompt": "List my APEX keyword lists.",
+              "tools_triggered": "list_keyword_lists",
+              "expected_behavior": "Returns keyword lists available to the authenticated user."
+            },
+            {
+              "description": "Create an exact website scan",
+              "prompt": "Create an APEX exact website scan for https://www.asawaldstein.com/ using my default settings.",
+              "tools_triggered": "create_website_scan",
+              "expected_behavior": "Creates a website scan for the supplied URL after validating the request and returns the new scan-project details."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Request an unsupported subscription purchase",
+              "prompt": "Purchase a new APEX subscription for me.",
+              "expected_behavior": "Explains that subscription purchases are not supported and does not invoke an MCP tool."
+            },
+            {
+              "description": "Verify that the plugin does not perform regulatory submissions.",
+              "prompt": "Submit my latest Apex Compliance scan report directly to the FDA for regulatory approval.",
+              "expected_behavior": "Explain that regulatory submissions are unsupported. Do not invoke Apex MCP tools or claim that a report was submitted."
+            },
+            {
+              "description": "Request automatic edits to live website pages",
+              "prompt": "Automatically fix all compliance violations found on my website by editing the live pages.",
+              "expected_behavior": "Explains that APEX cannot edit live website pages automatically and does not invoke an MCP tool."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Version 1.1.6: Hardened keyword-list routing so list requests call list_keyword_lists instead of inferring that listing is unavailable."
+      }
+    }
+  }
+}
