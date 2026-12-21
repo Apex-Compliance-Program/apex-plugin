@@ -25,7 +25,7 @@ Install the plugin in your app, then use the connection flow provided by the hos
 | --- | --- |
 | `apex-mpc` | Routes requests to the APEX MCP tools and explains scan types. |
 | `apex-scan-findings` | Presents completed scan findings in a consistent format. |
-| `docx-compliance-review` | Routes Apex document scans to the attachment-scan tool and supports reviewed DOCX copies when the required review tools are available. |
+| `docx-compliance-review` | Routes DOCX scans to the attachment-scan tool and DOCX wording questions to the APEX compliance expert. |
 
 ## Data and document review
 
