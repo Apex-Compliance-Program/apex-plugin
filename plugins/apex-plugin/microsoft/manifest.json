@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
   "manifestVersion": "1.29",
-  "version": "1.1.6",
+  "version": "1.1.9",
   "id": "e8a16580-2f4c-4f54-9b64-64cb4a2a8d20",
   "developer": {
     "name": "APEX",
@@ -31,7 +31,8 @@
         "remoteMcpServer": {
           "mcpServerUrl": "https://apex-mcp-production.apex-devops.workers.dev/mcp",
           "authorization": {
-            "type": "None"
+            "type": "OAuthPluginVault",
+            "referenceId": "NDQ4MzNkYzAtNzgzNS00ZjBiLWJkZjctNGY3Mjg5YTQyZDk4IyM3YWQwZDJmMy05MGNmLTQ4NzgtOTdlYy1jMWIxMTMxMmNmMGM="
           }
         }
       }

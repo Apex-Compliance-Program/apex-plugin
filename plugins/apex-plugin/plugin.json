@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apex-plugin",
-  "version": "1.1.6",
+  "version": "1.1.9",
   "description": "Connects ChatGPT and Codex to the APEX MCP server.",
   "author": {
     "name": "APEX"
@@ -83,7 +83,7 @@
         }
       },
       "publication": {
-        "release_notes": "Version 1.1.6: Hardened keyword-list routing so list requests call list_keyword_lists instead of inferring that listing is unavailable."
+        "release_notes": "Version 1.1.9: File uploads now use a fixed command included in the plugin. The plugin no longer runs commands returned by the APEX server."
       }
     }
   }

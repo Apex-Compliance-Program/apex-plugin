@@ -211,7 +211,7 @@ Common use cases include:
 
 ### Operational Behavior
 
-* Document scans generally need to be initiated from the Apex platform interface unless a specific upload-from-chat flow is available.
+* Document scans can be started from chat with the `apex-file-upload` skill, or from the Apex platform interface.
 * Once a document project exists, chat can support reading its report and some report-related actions.
 * Multi-document projects support review across a broader file set.
 * Single-document projects provide a narrower and simpler inspection scope.
@@ -254,7 +254,7 @@ Media scans are transcript-, segment-, and timestamp-oriented.
 
 ### Operational Behavior
 
-Media scans generally need to be initiated directly from the Apex platform interface unless a direct chat-compatible flow is available.
+Media scans can be started from chat with the `apex-file-upload` skill, or from the Apex platform interface.
 
 ---
 
