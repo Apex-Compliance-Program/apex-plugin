@@ -3,9 +3,6 @@
   "owner": {
     "name": "APEX"
   },
-  "metadata": {
-    "description": "Official APEX Compliance marketplace. Scan websites, documents, media, social media, Amazon, TikTok Shop and YouTube content for risky keywords and review compliance findings directly from Claude."
-  },
   "plugins": [
     {
       "name": "apex-plugin",

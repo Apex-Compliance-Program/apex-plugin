@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a reviewed DOCX sibling from an approved version-2 NovaAI block plan."""
+"""List the text blocks of a DOCX, or create a reviewed sibling from a version-2 block plan."""
 from __future__ import annotations
 
 import argparse
@@ -76,7 +76,9 @@ class Block:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
-    parser.add_argument('--plan', required=True, type=Path, help='Approved version-2 NovaAI plan JSON')
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--list-blocks', action='store_true', help='Print the editable text blocks as JSON; creates no file')
+    mode.add_argument('--plan', type=Path, help='Authorized version-2 review plan JSON')
     parser.add_argument('--output', type=Path, help='Defaults to <source stem>-reviewed.docx')
     return parser.parse_args()
 
@@ -94,7 +96,7 @@ def load_changes(plan_path: Path) -> list[dict[str, str]]:
     except (OSError, json.JSONDecodeError) as error:
         raise PlanError(f'Cannot read approved plan: {error}') from error
     if not isinstance(plan, dict) or plan.get('version') != 2 or not isinstance(plan.get('changes'), list):
-        raise PlanError('Plan must be a version-2 NovaAI review plan. Rerun the NovaAI review for version-1 plans.')
+        raise PlanError('Plan must be a version-2 review plan with a list of changes.')
     required = ('documentPart', 'blockId', 'section', 'originalText', 'replacementText', 'rationale')
     changes: list[dict[str, str]] = []
     for index, raw in enumerate(plan['changes'], start=1):
@@ -108,7 +110,7 @@ def load_changes(plan_path: Path) -> list[dict[str, str]]:
             raise PlanError(f"{change['section']}: replacement changes tabs or manual line breaks; rerun the review with matching structure.")
         changes.append(change)
     if not changes:
-        raise PlanError('NovaAI proposed no changes; no reviewed file was created.')
+        raise PlanError('The plan has no changes; no reviewed file was created.')
     return changes
 
 
@@ -265,11 +267,26 @@ def split_segments(value: str) -> list[str]:
     return segments
 
 
-def apply(source: Path, output: Path, changes: list[dict[str, str]]) -> None:
+def check_source(source: Path) -> None:
     if source.suffix.lower() != '.docx' or not source.is_file():
         raise PlanError('Source must be an existing .docx file.')
     if source.stat().st_size > 10 * 1024 * 1024:
         raise PlanError('Source DOCX exceeds the 10 MB review limit.')
+
+
+def list_blocks(source: Path) -> list[dict[str, str]]:
+    check_source(source)
+    with zipfile.ZipFile(source, 'r') as archive:
+        return [
+            {'documentPart': part, 'blockId': block.block_id, 'text': block.text}
+            for part in archive.namelist() if allowed_part(part)
+            for block in collect_blocks(minidom.parseString(archive.read(part)).documentElement, part).values()
+            if block.text.strip()
+        ]
+
+
+def apply(source: Path, output: Path, changes: list[dict[str, str]]) -> None:
+    check_source(source)
     if output.exists():
         raise PlanError(f'Output already exists: {output}')
     with zipfile.ZipFile(source, 'r') as original:
@@ -292,6 +309,15 @@ def apply(source: Path, output: Path, changes: list[dict[str, str]]) -> None:
 
 def main() -> int:
     args = parse_args()
+    if args.list_blocks:
+        try:
+            blocks = list_blocks(args.source.resolve())
+        except (PlanError, OSError, zipfile.BadZipFile, ExpatError) as error:
+            print(f'Cannot list the DOCX blocks: {error}', file=sys.stderr)
+            return 2
+        sys.stdout.reconfigure(encoding='utf-8')
+        print(json.dumps({'blocks': blocks}, ensure_ascii=False, indent=1))
+        return 0
     output = args.output or args.source.with_name(f'{args.source.stem}-reviewed.docx')
     try:
         apply(args.source.resolve(), output.resolve(), load_changes(args.plan))

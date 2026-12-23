@@ -83,7 +83,7 @@
         }
       },
       "publication": {
-        "release_notes": "Version 1.1.9: File uploads now use a fixed command included in the plugin. The plugin no longer runs commands returned by the APEX server."
+        "release_notes": "Version 1.1.9: File uploads now use a fixed command included in the plugin. The plugin no longer runs commands returned by the APEX server. DOCX reviews can create a separate reviewed copy using APEX expert guidance."
       }
     }
   }

@@ -73,7 +73,7 @@ curl.exe --globoff --fail --show-error --silent --request PUT --header 'Content-
 
 The document upload name must be exactly the name sent to `create_document_upload_urls`, or the upload fails with a 403. Do not add other headers or options.
 
-If you cannot run commands or reach the file, show the user the filled-in command from this page and wait for them to confirm that the upload succeeded. They can also start the scan in the [APEX web app](https://app.apexcomplianceprogram.com).
+If you cannot run commands or reach the file, show the user the filled-in command from this page and wait for them to confirm that the upload succeeded. They can also start the scan in the APEX web app.
 
 If an upload fails, report the error. Do not start a document scan for a file that did not upload.
 
