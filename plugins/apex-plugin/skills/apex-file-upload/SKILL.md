@@ -15,6 +15,8 @@ Use the keywords the user names. Otherwise, call `list_keyword_lists`, find the 
 
 ## 2. Choose the upload name and type
 
+For one scan, accept up to 10 files. Local PDFs can be up to 100 MB each; other document and image files can be up to 50 MB each. Check sizes before requesting upload URLs. For audio and video, accept up to 10 files totaling at most eight hours. Check each duration and the total before creating the media scan.
+
 - **Upload name:** the file's own name with its extension. If it contains anything other than letters A-Z, digits, spaces, dots, hyphens, or underscores, replace those characters with hyphens. This changes only the name shown in APEX, not the user's file.
 - **Type:** take it from this table by extension. If the extension is not listed, tell the user APEX cannot scan that file.
 
